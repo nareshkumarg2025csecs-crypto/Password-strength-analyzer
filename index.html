@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wyntrix Innovation OPC Private Limited — Enterprise Password Strength Analyzer and Security Awareness Tool. Analyzed locally in your browser." />
+  <title>Wyntrix Password Security Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ===================================================================
+       SCREEN 1: LOGIN (Split Screen Desktop / Compact Banner Mobile)
+       =================================================================== -->
+  <section id="login-screen" class="login-screen" aria-label="Sign in">
+    <!-- LEFT PANEL: Brand, Corporate Backdrop & About -->
+    <div class="login-brand-panel">
+      <div class="login-brand-overlay" aria-hidden="true"></div>
+      <div class="login-brand-content">
+        <header class="brand-header">
+          <div class="brand-badge">
+            <img
+              src="./assets/wyntrix_logo.jpg"
+              alt="Wyntrix Innovation logo"
+              class="brand-logo-img"
+              width="36"
+              height="36"
+            />
+          </div>
+          <div class="brand-wordmark-group">
+            <span class="brand-wordmark">Wyntrix Innovation</span>
+            <span class="brand-subwordmark">OPC Private Limited</span>
+          </div>
+        </header>
+
+        <div class="brand-about">
+          <span class="eyebrow eyebrow-orchid">ABOUT US</span>
+          <h1 class="brand-headline">Security that starts with awareness.</h1>
+          <!-- EDITABLE COMPANY ABOUT TEXT: Replace with approved corporate copy as needed -->
+          <p class="brand-description">
+            Wyntrix Innovation OPC Private Limited is a technology company focused on
+            enterprise software engineering, practical cybersecurity, and resilient digital
+            solutions. We build calm, dependable tools that help teams adopt strong
+            security habits from day one.
+          </p>
+
+          <div class="glass-pillars" role="list" aria-label="Core company pillars">
+            <article class="glass-card" role="listitem">
+              <div class="glass-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <h2 class="glass-card-title">Secure by design</h2>
+              <p class="glass-card-text">Local-first controls built into every workflow.</p>
+            </article>
+
+            <article class="glass-card" role="listitem">
+              <div class="glass-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
+                </svg>
+              </div>
+              <h2 class="glass-card-title">Innovation-driven</h2>
+              <p class="glass-card-text">Modern engineering for evolving digital risk.</p>
+            </article>
+
+            <article class="glass-card" role="listitem">
+              <div class="glass-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h2 class="glass-card-title">Client-focused</h2>
+              <p class="glass-card-text">Clarity and trust in every customer deployment.</p>
+            </article>
+          </div>
+        </div>
+
+        <footer class="brand-footer">
+          Cyber Security Internship Project &middot; Naresh Kumar G
+        </footer>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: Sign-In Form -->
+    <main class="login-form-panel">
+      <div class="login-form-container">
+        <div class="login-shield-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <rect x="9" y="10" width="6" height="5" rx="1" />
+            <path d="M10 10V8.5a2 2 0 1 1 4 0V10" />
+          </svg>
+        </div>
+
+        <h2 class="login-title">Welcome back</h2>
+        <p class="login-subtitle">Sign in to access the Password Security Analyzer</p>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div id="login-form-error" class="inline-alert inline-alert-error" role="alert" hidden></div>
+          <div id="login-form-info" class="inline-alert inline-alert-info" role="status" hidden></div>
+
+          <div class="form-field">
+            <label for="login-email" class="field-label">Work email</label>
+            <div class="input-wrapper">
+              <span class="input-leading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </span>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                class="text-input has-leading-icon"
+                placeholder="name@wyntrix.com"
+                autocomplete="username"
+                required
+                aria-describedby="login-email-error"
+              />
+            </div>
+            <p id="login-email-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label for="login-password" class="field-label">Password</label>
+            <div class="input-wrapper">
+              <span class="input-leading-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                class="text-input has-leading-icon has-trailing-action"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+                aria-describedby="login-password-error"
+              />
+              <button
+                type="button"
+                id="login-toggle-password"
+                class="input-trailing-btn"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                  <line x1="2" y1="2" x2="22" y2="22" />
+                </svg>
+              </button>
+            </div>
+            <p id="login-password-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="login-options-row">
+            <label class="custom-checkbox">
+              <input id="login-remember" type="checkbox" />
+              <span class="checkbox-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span class="checkbox-label">Remember me</span>
+            </label>
+
+            <button type="button" id="forgot-password-btn" class="text-link-btn">
+              Forgot password?
+            </button>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn-primary-orange btn-full">
+            <span class="btn-spinner" aria-hidden="true" hidden></span>
+            <span class="btn-label">Sign In</span>
+          </button>
+
+          <div class="demo-helper">
+            <span>Demo credentials: <code>intern@wyntrix.com</code> / <code>Wyntrix@2026</code></span>
+            <button type="button" id="fill-demo-btn" class="demo-fill-btn">Fill</button>
+          </div>
+        </form>
+
+        <footer class="login-panel-footer">
+          <p class="privacy-micro-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span>Protected by local-first analysis</span>
+          </p>
+          <p class="copyright-note">&copy; 2026 Wyntrix Innovation OPC Private Limited</p>
+        </footer>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================
+       SCREEN 2-4: AUTHENTICATED APPLICATION SHELL
+       =================================================================== -->
+  <div id="app-shell" class="app-shell" hidden>
+    <!-- TOP NAVBAR (Deep Eggplant) -->
+    <header class="top-navbar no-print">
+      <div class="navbar-left">
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="navbar-icon-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="app-sidebar"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+        </button>
+
+        <div class="navbar-brand">
+          <div class="navbar-logo-badge">
+            <img src="./assets/wyntrix_logo.jpg" alt="Wyntrix Innovation" width="28" height="28" />
+          </div>
+          <span class="navbar-title">Password Security Analyzer</span>
+        </div>
+      </div>
+
+      <div class="navbar-right">
+        <div class="navbar-privacy-pill" title="All analysis runs locally in your browser">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Local-only mode</span>
+        </div>
+
+        <div class="user-menu-wrapper">
+          <button
+            type="button"
+            id="user-menu-btn"
+            class="user-avatar-btn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="user-dropdown"
+          >
+            <span id="user-initials" class="user-avatar-circle">NK</span>
+            <span id="user-display-name" class="user-avatar-name">Naresh Kumar G</span>
+            <svg class="user-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <div id="user-dropdown" class="user-dropdown" role="menu" hidden>
+            <div class="user-dropdown-header">
+              <p id="dropdown-user-name" class="dropdown-name">Naresh Kumar G</p>
+              <p id="dropdown-user-email" class="dropdown-email">intern@wyntrix.com</p>
+              <p id="dropdown-user-role" class="dropdown-role">Cyber Security Intern</p>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <button type="button" id="logout-btn" class="dropdown-item-btn" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <div id="sidebar-backdrop" class="sidebar-backdrop no-print" hidden></div>
+
+      <!-- LEFT SIDEBAR -->
+      <aside id="app-sidebar" class="app-sidebar no-print" aria-label="Primary navigation">
+        <nav class="sidebar-nav">
+          <span class="sidebar-section-label">WORKSPACE</span>
+
+          <button type="button" class="nav-item is-active" data-view="analyzer" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>Analyzer</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="recommendations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18h6" />
+              <path d="M10 22h4" />
+              <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+            </svg>
+            <span>Recommendations</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="tips">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+            <span>Awareness Tips</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="reports">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+            <span>Reports</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p class="sidebar-footer-org">Wyntrix Innovation OPC Pvt Ltd</p>
+          <p class="sidebar-footer-meta">Internship Project &middot; Naresh Kumar G</p>
+        </div>
+      </aside>
+
+      <!-- MAIN VIEWPORT -->
+      <main class="main-content" id="main-content">
+        <!-- =============================================================
+             VIEW 1: ANALYZER DASHBOARD
+             ============================================================= -->
+        <section id="view-analyzer" class="view-section is-active" aria-labelledby="analyzer-heading">
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">SECURITY DIAGNOSTICS</span>
+              <h1 id="analyzer-heading" class="page-title">Password Strength Analyzer</h1>
+              <p class="page-subtitle">
+                Evaluate complexity, dictionary exposure, and estimated resilience in real time.
+              </p>
+            </div>
+            <div class="page-header-actions">
+              <button type="button" id="goto-report-btn" class="btn-secondary" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <span>Open Report</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="analyzer-grid">
+            <!-- LEFT COLUMN: Main Analyzer Card -->
+            <div class="card card-stagger analyzer-main-card">
+              <div class="card-header-row">
+                <div>
+                  <h2 class="card-title">Analyze a password</h2>
+                  <p class="card-description">Instant local evaluation as you type.</p>
+                </div>
+                <span id="char-counter" class="char-counter-pill" aria-label="Character count">0 chars</span>
+              </div>
+
+              <div class="password-input-group">
+                <label for="analyzer-password-input" class="sr-only">Password to analyze</label>
+                <div class="analyzer-input-shell">
+                  <input
+                    id="analyzer-password-input"
+                    type="password"
+                    class="analyzer-input"
+                    placeholder="Enter a password to evaluate..."
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    aria-describedby="analyzer-privacy-note"
+                  />
+                  <div class="analyzer-input-actions">
+                    <button
+                      type="button"
+                      id="analyzer-toggle-visibility"
+                      class="btn-ghost-sm"
+                      aria-label="Show password"
+                      aria-pressed="false"
+                    >
+                      <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                      <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                        <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                        <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                        <line x1="2" y1="2" x2="22" y2="22" />
+                      </svg>
+                      <span class="btn-text-label">Show</span>
+                    </button>
+                    <button type="button" id="analyzer-clear-btn" class="btn-ghost-sm" disabled>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                      </svg>
+                      <span>Clear</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Status Region -->
+              <div id="analyzer-live-region" aria-live="polite" aria-atomic="true">
+                <!-- Empty State -->
+                <div id="analyzer-empty-state" class="analyzer-empty-state">
+                  <div class="empty-icon-ring" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="M12 8v4" />
+                      <path d="M12 16h.01" />
+                    </svg>
+                  </div>
+                  <p class="empty-state-title">Start typing to see your password strength.</p>
+                  <p class="empty-state-sub">
+                    Complexity validation, dictionary checks, and crack-time modeling update instantaneously.
+                  </p>
+                </div>
+
+                <!-- Active Results -->
+                <div id="analyzer-active-results" class="analyzer-active-results" hidden>
+                  <!-- Score + Segmented Meter -->
+                  <div class="score-summary-block">
+                    <div class="score-header-row">
+                      <div class="score-readout">
+                        <span id="score-value" class="score-number">0</span>
+                        <span class="score-denominator">/100</span>
+                      </div>
+                      <span id="rating-chip" class="rating-chip rating-very-weak">Very Weak</span>
+                    </div>
+
+                    <div
+                      id="strength-meter"
+                      class="segmented-meter"
+                      role="progressbar"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="0"
+                      aria-label="Password strength score"
+                    >
+                      <div class="meter-segment"><span class="meter-fill"></span></div>
+                      <div class="meter-segment"><span class="meter-fill"></span></div>
+                      <div class="meter-segment"><span class="meter-fill"></span></div>
+                      <div class="meter-segment"><span class="meter-fill"></span></div>
+                      <div class="meter-segment"><span class="meter-fill"></span></div>
+                    </div>
+                  </div>
+
+                  <!-- Crack Time & Entropy Stat Card -->
+                  <div class="stat-cards-row">
+                    <div class="stat-subcard">
+                      <div class="stat-subcard-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="10" />
+                          <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        <span>Estimated Crack Time</span>
+                      </div>
+                      <p id="crack-time-value" class="stat-subcard-value mono-value">—</p>
+                      <p id="crack-time-model" class="stat-subcard-caption">
+                        Model-based offline attack estimate (10B guesses/sec)
+                      </p>
+                    </div>
+
+                    <div class="stat-subcard">
+                      <div class="stat-subcard-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                        </svg>
+                        <span>Effective Entropy</span>
+                      </div>
+                      <p id="entropy-value" class="stat-subcard-value mono-value">0 bits</p>
+                      <p class="stat-subcard-caption">
+                        Adjusted for repeats, sequences, and dictionary bias
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Complexity Checklist (2-column grid) -->
+                  <div class="checklist-section">
+                    <h3 class="section-subheading">Complexity validation</h3>
+                    <ul id="complexity-checklist" class="complexity-grid">
+                      <li class="check-item" data-check="minLength">
+                        <span class="check-icon" aria-hidden="true"></span>
+                        <span>Length &ge; 12 characters</span>
+                      </li>
+                      <li class="check-item" data-check="hasUpper">
+                        <span class="check-icon" aria-hidden="true"></span>
+                        <span>Uppercase letter (A–Z)</span>
+                      </li>
+                      <li class="check-item" data-check="hasLower">
+                        <span class="check-icon" aria-hidden="true"></span>
+                        <span>Lowercase letter (a–z)</span>
+                      </li>
+                      <li class="check-item" data-check="hasDigit">
+                        <span class="check-icon" aria-hidden="true"></span>
+                        <span>Numeric digit (0–9)</span>
+                      </li>
+                      <li class="check-item" data-check="hasSymbol">
+                        <span class="check-icon" aria-hidden="true"></span>
+                        <span>Special symbol (!@#...)</span>
+                      </li>
+                      <li class="check-item" data-check="noRepeats">
+                        <span class="check-icon" aria-hidden="true"></span>
+                        <span>No repeated characters</span>
+                      </li>
+                      <li class="check-item" data-check="noSequences">
+                        <span class="check-icon" aria-hidden="true"></span>
+                        <span>No sequences or walks</span>
+                      </li>
+                      <li class="check-item" data-check="notCommon">
+                        <span class="check-icon" aria-hidden="true"></span>
+                        <span>Not a common password</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Stacked Cards -->
+            <div class="analyzer-side-stack">
+              <!-- Card 1: Common Password Check -->
+              <article id="common-check-card" class="card card-stagger common-check-card is-neutral">
+                <div class="card-header-compact">
+                  <div class="card-icon-pill" id="common-check-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="card-title">Common Password Check</h2>
+                    <p id="common-check-status" class="card-status-text">
+                      Waiting for input to screen 550+ leaked patterns, keyboard walks, and leetspeak variants.
+                    </p>
+                  </div>
+                </div>
+                <div id="common-check-detail" class="common-match-detail" hidden></div>
+              </article>
+
+              <!-- Card 2: Recommendations -->
+              <article class="card card-stagger recommendations-card">
+                <div class="card-header-row-compact">
+                  <h2 class="card-title">Recommendations</h2>
+                  <button type="button" id="view-all-recs-btn" class="text-link-sm">Details</button>
+                </div>
+                <div id="analyzer-recs-list" class="recs-compact-list">
+                  <p class="recs-empty-text">
+                    Actionable, prioritized improvements will appear here as you test a password.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 3: Privacy Guarantee -->
+              <article id="analyzer-privacy-note" class="card card-stagger privacy-card">
+                <div class="privacy-card-row">
+                  <div class="privacy-lock-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="privacy-card-title">Analyzed locally. Your password never leaves this device.</h2>
+                    <p class="privacy-card-copy">
+                      Zero network transmission, storage, or logging. Input and memory are cleared on Clear, Logout, and page unload.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================
+             VIEW 2: RECOMMENDATIONS DETAIL
+             ============================================================= -->
+        <section id="view-recommendations" class="view-section" aria-labelledby="recs-heading" hidden>
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">REMEDIATION GUIDANCE</span>
+              <h1 id="recs-heading" class="page-title">Security Recommendations</h1>
+              <p class="page-subtitle">
+                Targeted steps to harden credentials against brute-force, dictionary, and rule-based attacks.
+              </p>
+            </div>
+            <div class="page-header-actions">
+              <button type="button" class="btn-secondary" data-nav-target="analyzer">
+                Back to Analyzer
+              </button>
+            </div>
+          </div>
+
+          <div id="recommendations-detail-container" class="recs-detail-layout"></div>
+        </section>
+
+        <!-- =============================================================
+             VIEW 3: AWARENESS TIPS
+             ============================================================= -->
+        <section id="view-tips" class="view-section" aria-labelledby="tips-heading" hidden>
+          <div class="page-header">
+            <div>
+              <span class="eyebrow">SECURITY AWARENESS</span>
+              <h1 id="tips-heading" class="page-title">Security Awareness Tips</h1>
+              <p class="page-subtitle">
+                Practical guidance for password hygiene, authentication resilience, and safe credential handling.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tip of the day banner -->
+          <div class="tip-of-day-banner card-stagger" role="region" aria-label="Tip of the day">
+            <div class="tip-banner-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <div class="tip-banner-body">
+              <span class="eyebrow eyebrow-orchid">TIP OF THE DAY</span>
+              <h2 id="tip-of-day-title" class="tip-banner-title">Length defeats complexity tricks</h2>
+              <p id="tip-of-day-text" class="tip-banner-text">
+                A 16-character passphrase built from four unrelated random words is dramatically harder to crack—and far easier to recall—than an 8-character word with predictable symbol substitutions.
+              </p>
+            </div>
+          </div>
+
+          <!-- Category Tabs -->
+          <div class="tips-tabs" role="tablist" aria-label="Security awareness categories">
+            <button type="button" class="tip-tab is-active" role="tab" aria-selected="true" data-category="creating">
+              Creating Passwords
+            </button>
+            <button type="button" class="tip-tab" role="tab" aria-selected="false" data-category="managers">
+              Password Managers
+            </button>
+            <button type="button" class="tip-tab" role="tab" aria-selected="false" data-category="mfa">
+              Two-Factor Authentication
+            </button>
+            <button type="button" class="tip-tab" role="tab" aria-selected="false" data-category="phishing">
+              Phishing Awareness
+            </button>
+            <button type="button" class="tip-tab" role="tab" aria-selected="false" data-category="sharing">
+              Safe Sharing
+            </button>
+          </div>
+
+          <!-- Tips Cards Grid -->
+          <div id="tips-grid" class="tips-grid" role="tabpanel"></div>
+        </section>
+
+        <!-- =============================================================
+             VIEW 4: REPORTS
+             ============================================================= -->
+        <section id="view-reports" class="view-section" aria-labelledby="reports-heading" hidden>
+          <div class="page-header no-print">
+            <div>
+              <span class="eyebrow">EXPORT &amp; AUDIT SUMMARY</span>
+              <h1 id="reports-heading" class="page-title">Security Analysis Report</h1>
+              <p class="page-subtitle">
+                Download or print a summary of your latest local evaluation. The password string is never included.
+              </p>
+            </div>
+            <div class="page-header-actions">
+              <button type="button" id="download-txt-btn" class="btn-secondary" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Download .txt</span>
+              </button>
+              <button type="button" id="print-pdf-btn" class="btn-primary-orange" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+                <span>Print / Save as PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State when no analysis has been run -->
+          <div id="report-empty-state" class="card report-empty-card no-print">
+            <div class="empty-icon-ring" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </div>
+            <h2 class="empty-state-title">No active analysis to report</h2>
+            <p class="empty-state-sub">
+              Evaluate a password in the Analyzer view first. Reports are generated in memory without recording the password itself.
+            </p>
+            <button type="button" class="btn-primary-orange" data-nav-target="analyzer">
+              Go to Analyzer
+            </button>
+          </div>
+
+          <!-- Printable / Branded Report Sheet -->
+          <article id="report-sheet" class="card report-sheet" hidden>
+            <header class="report-brand-header">
+              <div class="report-brand-left">
+                <img src="./assets/wyntrix_logo.jpg" alt="Wyntrix Innovation logo" class="report-logo" width="44" height="44" />
+                <div>
+                  <h2 class="report-org-name">Wyntrix Innovation OPC Private Limited</h2>
+                  <p class="report-doc-title">Password Strength &amp; Security Awareness Assessment</p>
+                </div>
+              </div>
+              <div class="report-meta-right">
+                <p id="report-timestamp" class="report-meta-line">—</p>
+                <p id="report-analyst" class="report-meta-line">Analyst: Naresh Kumar G</p>
+              </div>
+            </header>
+
+            <div class="report-privacy-strip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span>Analyzed locally. Your password never leaves this device and is excluded from this report.</span>
+            </div>
+
+            <div class="report-kpi-grid">
+              <div class="report-kpi-box">
+                <span class="report-kpi-label">Strength Score</span>
+                <span id="report-score" class="report-kpi-value">0 / 100</span>
+              </div>
+              <div class="report-kpi-box">
+                <span class="report-kpi-label">Rating</span>
+                <span id="report-rating" class="report-kpi-value">—</span>
+              </div>
+              <div class="report-kpi-box">
+                <span class="report-kpi-label">Password Length</span>
+                <span id="report-length" class="report-kpi-value mono-value">0 chars</span>
+              </div>
+              <div class="report-kpi-box">
+                <span class="report-kpi-label">Est. Crack Time</span>
+                <span id="report-crack-time" class="report-kpi-value mono-value">—</span>
+              </div>
+            </div>
+
+            <div class="report-checks-columns">
+              <div class="report-check-group">
+                <h3 class="report-section-title">Checks Passed (<span id="report-passed-count">0</span>)</h3>
+                <ul id="report-passed-list" class="report-list report-list-pass"></ul>
+              </div>
+              <div class="report-check-group">
+                <h3 class="report-section-title">Checks Failed (<span id="report-failed-count">0</span>)</h3>
+                <ul id="report-failed-list" class="report-list report-list-fail"></ul>
+              </div>
+            </div>
+
+            <div id="report-findings-block" class="report-block" hidden>
+              <h3 class="report-section-title">Pattern &amp; Dictionary Findings</h3>
+              <ul id="report-findings-list" class="report-list"></ul>
+            </div>
+
+            <div class="report-block">
+              <h3 class="report-section-title">Prioritized Recommendations</h3>
+              <ol id="report-recs-list" class="report-recs-ol"></ol>
+            </div>
+
+            <footer class="report-footer-note">
+              <span>Cyber Security Internship Project &middot; Naresh Kumar G</span>
+              <span>Model note: Crack-time estimates assume 10B guesses/sec offline GPU attacks.</span>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./js/ui.js"></script>
+</body>
+</html>
